@@ -2,72 +2,227 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <!-- Bu satır sitenin telefonda düzgün görünmesini sağlar -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceren Butonu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Girişimcilik ve İnovasyon Paneli 2024</title>
     <style>
-        /* Ekranı ortalamak ve arka plan ayarları */
+        /* Profesyonel Yazılımcı Reset'i */
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --primary: #2563eb; /* Corporate Blue */
+            --danger: #dc2626; /* Danger Red */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: progress !important; /* Her şey yükleniyor gibi */ }
+
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #2c3e50; /* Koyu mavi-gri arka plan */
-            font-family: sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.2s;
+            overflow-x: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh;
         }
 
-        /* Butonun tasarımı */
-        #sihirliButon {
-            padding: 15px 40px;
-            font-size: 24px;
-            font-weight: bold;
-            color: white;
-            background-color: #e74c3c;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 6px 0 #c0392b;
-            transition: all 0.1s;
+        /* Başlangıçta Profesyonel Görünen Header */
+        header {
+            width: 100%; padding: 20px; background: white; position: fixed; top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100;
+            text-align: center;
+        }
+        header h1 { font-size: 1.2rem; color: var(--primary); }
+
+        /* Ana İçerik Alanı */
+        .main-container {
+            margin-top: 100px; padding: 20px; text-align: center; width: 90%; max-width: 600px;
         }
 
-        /* Butona basılma efekti */
-        #sihirliButon:active {
-            transform: translateY(6px);
-            box-shadow: none;
+        /* İlk Başta Çıkan Sıkıcı Resim */
+        #mainImage {
+            width: 100%; max-height: 300px; object-fit: cover;
+            border-radius: 8px; border: 1px solid #ddd;
+            margin-bottom: 20px;
         }
 
-        /* Fotoğrafın başlangıçta gizli olması ve boyutu */
-        #gorsel {
-            display: none;
-            margin-top: 30px;
-            max-width: 90%; /* Telefondan girince ekrandan taşmasın diye */
-            max-height: 60vh;
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        /* "Kaçan Buton" Wrapper'ı */
+        .btn-wrapper { position: relative; width: 100%; height: 80px; }
+
+        /* Sihirli Kaçan Buton */
+        #trollButton {
+            position: absolute; left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px; font-size: 1rem; font-weight: bold;
+            color: white; background-color: var(--primary);
+            border: none; border-radius: 50px;
+            cursor: pointer; transition: all 0.1s ease, background 0.3s;
+            white-space: nowrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #trollButton:hover { background-color: #1d4ed8; }
+
+        /* Sonradan Çıkacak Kırmızı Buton */
+        #finalButton {
+            display: none; padding: 20px 40px; font-size: 1.5rem;
+            color: white; background-color: var(--danger);
+            border: 4px solid black; border-radius: 10px;
+            cursor: pointer; animation: pulse 1s infinite;
+        }
+
+        /* "Aşırı Yükleniyor" Yazısı */
+        #loadingText { display: none; font-size: 2rem; font-weight: bold; color: red; margin-top: 20px; }
+
+        /* Kedi Yağmuru Efekti (CSS) */
+        .falling-item {
+            position: fixed; top: -50px; user-select: none; z-index: 999;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Ayarlar */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1rem; }
+            #trollButton { padding: 12px 20px; font-size: 0.9rem; }
         }
     </style>
 </head>
-<body>
+<body id="mainBody">
 
-    <button id="sihirliButon">Bana Bas!</button>
-    <img id="gorsel" src="foto.jpg" alt="Ceren">
-    
-    <!-- Ses dosyası burada gizli olarak duruyor -->
-    <audio id="ses" src="ceren.mp3"></audio>
+    <header>
+        <h1>Global Sürdürülebilirlik Konferansı - Kayıt Paneli</h1>
+    </header>
+
+    <div class="main-container">
+        <!-- İlk Normie Resmi -->
+        <img src="normie.jpg" id="mainImage" alt="Konferans">
+        
+        <p style="margin-bottom: 20px; color: #666;">Devam etmek için aşağıdaki "Kayıt Ol" butonuna tıklayarak katılımınızı doğrulayın.</p>
+
+        <div class="btn-wrapper" id="btnWrapper">
+            <button id="trollButton">✅ Katılımı Doğrula (Ücretsiz)</button>
+        </div>
+
+        <button id="finalButton">TEHLİKELİ BUTON: BASMA!</button>
+        
+        <div id="loadingText">⚠️ SİSTEM AŞIRI YÜKLENDİ!!!</div>
+    </div>
+
+    <!-- Sesler -->
+    <audio id="sesCeren" src="ceren.mp3"></audio>
+    <audio id="sesLaugh" src="evil-laugh.mp3"></audio>
 
     <script>
-        // HTML'deki elementleri JavaScript'e çekiyoruz
-        const buton = document.getElementById('sihirliButon');
-        const gorsel = document.getElementById('gorsel');
-        const ses = document.getElementById('ses');
+        const trollBtn = document.getElementById('trollButton');
+        const finalBtn = document.getElementById('finalButton');
+        const mainImg = document.getElementById('mainImage');
+        const body = document.getElementById('mainBody');
+        const wrapper = document.getElementById('btnWrapper');
+        const loadingTxt = document.getElementById('loadingText');
+        const sesCeren = document.getElementById('sesCeren');
+        const sesLaugh = document.getElementById('sesLaugh');
 
-        // Butona tıklandığında çalışacak kodlar
-        buton.addEventListener('click', () => {
-            gorsel.style.display = 'block'; // Fotoğrafı görünür yap
-            ses.play(); // Sesi çal
+        let attempts = 0;
+
+        // 1. ŞAKA: Kaçan Buton
+        trollBtn.addEventListener('mouseover', (e) => {
+            if (attempts < 5) {
+                // Bilgisayarda mouse ile yaklaşınca kaç
+                escapeButton();
+                attempts++;
+            }
         });
+
+        trollBtn.addEventListener('touchstart', (e) => {
+            // Telefondan dokununca kaç
+            if (attempts < 5) {
+                e.preventDefault(); // Tıklamayı engelle
+                escapeButton();
+                attempts++;
+            }
+        });
+
+        function escapeButton() {
+            trollBtn.innerText = "😅 Yakalayamazsın ki!";
+            const wrapperRect = wrapper.getBoundingClientRect();
+            
+            // Wrapper sınırları içinde rastgele yer
+            const maxTop = wrapperRect.height - trollBtn.offsetHeight;
+            const maxLeft = wrapperRect.width - trollBtn.offsetWidth;
+
+            const randomTop = Math.random() * maxTop;
+            const randomLeft = Math.random() * maxLeft;
+
+            trollBtn.style.top = randomTop + 'px';
+            trollBtn.style.left = randomLeft + 'px';
+            trollBtn.style.transform = 'translate(0, 0)'; // Merkezlemeyi boz
+        }
+
+        // 2. ŞAKA: Butona Sonunda Tıklayınca
+        trollBtn.addEventListener('click', () => {
+            if (attempts >= 5) {
+                // Kaçma bitti, trol başlasın
+                trollBtn.style.display = 'none';
+                wrapper.style.display = 'none';
+                sesLaugh.play(); // Kötü kahkaha çal
+                startTrollScene();
+            }
+        });
+
+        function startTrollScene() {
+            // Profesyonel havayı boz
+            body.style.backgroundColor = '#ff00ff'; // Canlı pembe
+            mainImg.src = 'ceren-troll.jpg'; // Trol fotoğrafı
+            mainImg.style.maxHeight = '80vh';
+            
+            // "Tehlikeli Buton"u çıkar
+            finalBtn.style.display = 'inline-block';
+
+            // Ekranı salla (Profesyonel trol efekti)
+            body.style.animation = 'pulse 0.2s 5';
+
+            // Kedi yağdır
+            setInterval(createFallingItem, 150);
+        }
+
+        // 3. ŞAKA: Final "BASMA" Butonu
+        finalBtn.addEventListener('click', () => {
+            finalBtn.style.display = 'none';
+            loadingTxt.style.display = 'block';
+            
+            // "Ceren" sesini döngüye al ve çal
+            sesCeren.loop = true;
+            sesCeren.play();
+
+            // Ekranı iyice çıldırt
+            setInterval(() => {
+                body.style.backgroundColor = (body.style.backgroundColor === 'black' ? 'red' : 'black');
+            }, 100);
+        });
+
+        // Yardımcı Fonksiyon: Ekrana Rastgele Şeyler Yağdır (Kedi/Emoji)
+        function createFallingItem() {
+            const items = ['🐱', '😹', '💩', '⚠️', '🔥', '💀'];
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = Math.random() * 30 + 20 + 'px';
+            item.style.animationDuration = Math.random() * 2 + 1 + 's'; // 1-3sn arası düşüş
+            
+            body.appendChild(item);
+
+            // Hafızayı korumak için 3sn sonra sil
+            setTimeout(() => item.remove(), 3000);
+        }
     </script>
 
 </body>
