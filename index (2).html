@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Bu satır sitenin telefonda düzgün görünmesini sağlar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceren Butonu</title>
+    <style>
+        /* Ekranı ortalamak ve arka plan ayarları */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50; /* Koyu mavi-gri arka plan */
+            font-family: sans-serif;
+        }
+
+        /* Butonun tasarımı */
+        #sihirliButon {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #c0392b;
+            transition: all 0.1s;
+        }
+
+        /* Butona basılma efekti */
+        #sihirliButon:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        /* Fotoğrafın başlangıçta gizli olması ve boyutu */
+        #gorsel {
+            display: none;
+            margin-top: 30px;
+            max-width: 90%; /* Telefondan girince ekrandan taşmasın diye */
+            max-height: 60vh;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="sihirliButon">Bana Bas!</button>
+    <img id="gorsel" src="foto.jpg" alt="Ceren">
+    
+    <!-- Ses dosyası burada gizli olarak duruyor -->
+    <audio id="ses" src="ceren.mp3"></audio>
+
+    <script>
+        // HTML'deki elementleri JavaScript'e çekiyoruz
+        const buton = document.getElementById('sihirliButon');
+        const gorsel = document.getElementById('gorsel');
+        const ses = document.getElementById('ses');
+
+        // Butona tıklandığında çalışacak kodlar
+        buton.addEventListener('click', () => {
+            gorsel.style.display = 'block'; // Fotoğrafı görünür yap
+            ses.play(); // Sesi çal
+        });
+    </script>
+
+</body>
+</html>
